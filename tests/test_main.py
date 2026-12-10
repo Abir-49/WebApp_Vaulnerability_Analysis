@@ -18,6 +18,22 @@ def test_parser_accepts_codebase_mode() -> None:
     assert args.mode == "url+codebase"
 
 
+def test_parser_accepts_integration_options() -> None:
+    args = build_parser().parse_args(
+        [
+            "https://example.test",
+            "--browser-discovery",
+            "--codebase",
+            "src",
+            "--llm-provider",
+            "local",
+        ]
+    )
+    assert args.browser_discovery is True
+    assert args.codebase == "src"
+    assert args.llm_provider == "local"
+
+
 def test_parser_rejects_non_http_url() -> None:
     with pytest.raises(SystemExit):
         build_parser().parse_args(["localhost:3000"])
